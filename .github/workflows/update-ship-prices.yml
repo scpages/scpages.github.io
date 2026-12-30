@@ -28,12 +28,11 @@ jobs:
 
       - name: Refresh source data (RSI prices + UEX aUEC)
         working-directory: generator
+        env:
+          UEX_BASE_URL: https://scuex.dodoslav.eu
         run: |
           node get_ships_from_rsi.js
-          # UEX sits behind Cloudflare, which 403s GitHub Actions runner IPs.
-          # Keep the deploy alive on failure: fall back to the committed
-          # uex_ships.json (RSI/USD prices still refresh; aUEC data stays last-known).
-          node get_ships_from_uex.js || echo "::warning::UEX refresh failed (Cloudflare 403 on runner IP); using committed uex_ships.json"
+          node get_ships_from_uex.js
 
       - name: Generate HTML
         working-directory: generator
