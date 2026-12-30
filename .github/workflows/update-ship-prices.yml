@@ -29,6 +29,7 @@ jobs:
       - name: Refresh source data (RSI prices + UEX aUEC)
         working-directory: generator
         env:
+          RSI_BASE_URL: https://scrsi.dodoslav.eu
           UEX_BASE_URL: https://scuex.dodoslav.eu
         run: |
           node get_ships_from_rsi.js
